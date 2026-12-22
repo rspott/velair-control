@@ -29,6 +29,22 @@ The server prints the addresses it accepts: this computer's IP addresses, its ho
 
 To deploy, copy `server.mjs` and the `public/` folder to a computer on the boat network with Node.js 20+.
 
+#### Add a Home Screen shortcut
+
+Connect your phone to the boat Wi-Fi or authorized VPN, then open the panel using the server address above. Don't use `127.0.0.1` on your phone; it points to the phone itself.
+
+**iPhone (Safari)**
+
+1. Tap **Share** (under **More** in some Safari layouts), then scroll down and tap **Add to Home Screen**. If it isn't listed, look under **Edit Actions**.
+2. Name the shortcut **Velair**, turn on **Open as Web App** if offered, and tap **Add**.
+
+**Android (Chrome)**
+
+1. Tap **More** (the three-dot menu), then **Install and create shortcut** > **Create shortcut**. On some versions, the first option is called **Add to Home screen**.
+2. Name the shortcut **Velair** and tap **Add**. Confirm the placement if prompted.
+
+Tap the **Velair** icon to open the panel. The shortcut doesn't work offline: the panel server must be running and reachable from your phone. If the server address changes, recreate the shortcut with the new address.
+
 ## Using the panel
 
 - The LCD shows cabin temperature (**Current**) and target (**Set**) side by side. Tap **°F / °C** on the display to switch both between Fahrenheit and Celsius without changing device settings. Fahrenheit readings are rounded to the nearest degree. The unit accepts whole °C setpoints from 16–31 °C (about 61–88 °F); press **− / +** to adjust by one native 1 °C step (about 2 °F).
@@ -39,3 +55,19 @@ To deploy, copy `server.mjs` and the `public/` folder to a computer on the boat 
 - An acknowledged command is checked against a delayed status read. While in standby or while an alarm is reported, settings cannot be changed; switching off remains available. Only status, power, setpoint, heat/cool, and fan endpoints are used. Network setup, raw registers, scheduling, and other service endpoints are not exposed.
 
 Run `node --test` here to verify the adapter against a simulated Wi-Fi module.
+
+## Screenshots
+
+### Portrait: active E7 alarm
+
+<img src="./docs/screenshots/panel-portrait.png" width="390" alt="Velair demo panel in portrait orientation, with a red E7 warning icon beside the temperature display.">
+
+### Landscape: Night fan tooltip
+
+<img src="./docs/screenshots/panel-landscape.png" width="760" alt="Velair demo panel in landscape orientation, with a tooltip explaining that the crescent-moon Night button keeps the fan at minimum speed.">
+
+### Alarm and cooling indicator tooltips
+
+<img src="./docs/screenshots/tooltip-alarm.png" width="390" alt="E7 alarm tooltip instructing the user to check the wall display for F3 (high pressure) or F4 (low pressure).">
+
+<img src="./docs/screenshots/tooltip-cooling.png" width="390" alt="Snowflake tooltip explaining that the cooling indicator shows demand, not confirmation that the compressor is running.">
