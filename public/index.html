@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Velair Climate Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/panel.css">
+  <script type="module" src="/panel.mjs"></script>
+</head>
+<body>
+  <main>
+    <section class="bezel" id="panel" aria-label="Thermostat">
+      <div class="frame-top">
+        <p class="connection" id="connection" role="status" tabindex="0">Connecting to panel…</p>
+      </div>
+      <div class="glass">
+        <div class="display">
+          <div class="display-top">
+            <button id="alarm" class="indicator warning" type="button"></button>
+            <button id="temperature-unit" class="temperature-unit" type="button">°F</button>
+          </div>
+          <div class="readouts">
+            <button id="cabin" class="readout" type="button">
+              <strong class="value" aria-hidden="true">--</strong>
+              <span>Current</span>
+            </button>
+            <button id="target" class="readout" type="button">
+              <strong class="value" aria-hidden="true">--</strong>
+              <span>Set</span>
+            </button>
+          </div>
+          <div class="lamps" id="lamps" aria-label="Status indicators"></div>
+        </div>
+        <div class="keys">
+          <div class="key-row" id="main-keys" role="group" aria-label="Temperature, mode and standby"></div>
+          <div class="key-row" id="fan-keys" role="group" aria-label="Fan speed"></div>
+        </div>
+      </div>
+      <div class="frame-bottom">
+        <span id="operating" tabindex="0">Waiting for status</span>
+        <button id="info-button" class="info-button" type="button" aria-label="Panel information"
+          aria-expanded="false" aria-controls="info-panel">i</button>
+        <div id="info-panel" class="info-panel" hidden>
+          <p class="hint">Hover or focus for help. Hold mode, fan, or standby for 2 seconds. Tap the display or an indicator to read its details.</p>
+          <a id="details-link" href="#extra-information" aria-controls="extra-information" aria-expanded="false">Extra information</a>
+        </div>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert" tabindex="0" hidden></p>
+    <section id="extra-information" aria-labelledby="details-heading" hidden>
+      <h2 id="details-heading">Extra information</h2>
+      <p id="details-offline">Unit information is unavailable.</p>
+      <table id="details-table" hidden>
+        <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <div id="help" role="tooltip" hidden></div>
+</body>
+</html>
