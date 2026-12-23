@@ -287,6 +287,7 @@ function renderDetails(current) {
   detailsTable.hidden = !available;
   byId('details-offline').hidden = available;
   if (!available) return;
+  const result = current.details.RESULT;
   const temperature = (value) => value == null ? 'Not available' : formatTemperature(value);
   const binary = (value, off, on) => [0, '0', false].includes(value) ? off
     : [1, '1', true].includes(value) ? on : undefined;
@@ -303,11 +304,17 @@ function renderDetails(current) {
     ['RESULT.t', ['Current temperature', temperature(current.room)]],
     ['RESULT.sp', ['Set temperature', temperature(current.setpoint)]],
     ['RESULT.fs', ['Fan setting', current.fan === 'max' ? 'Maximum' : current.fan]],
-    ['RESULT.nm', ['Night mode', binary(current.details.RESULT?.nm, 'Off', 'On')]],
+    ['RESULT.nm', ['Night mode', binary(result?.nm, 'Off', 'On')]],
+    ['RESULT.cm', ['Scheduling mode (Innova mapping)', binary(result?.cm, 'Off', 'On')]],
+    ['RESULT.kl', ['Keypad lock (Innova mapping)', binary(result?.kl, 'Unlocked', 'Locked')]],
+    ['RESULT.fr', ['Flap rotation code (Innova mapping)']],
+    ['RESULT.heatingDisabled', ['Heating disabled flag', binary(result?.heatingDisabled, 'No', 'Yes')]],
+    ['RESULT.coolingDisabled', ['Cooling disabled flag', binary(result?.coolingDisabled, 'No', 'Yes')]],
+    ['RESULT.hotelMode', ['Hotel mode flag', binary(result?.hotelMode, 'Off', 'On')]],
     ['RESULT.a', ['Active alarms', current.alarms.join(', ') || 'None']],
-    ['RESULT.wifi_signal', ['Wi-Fi signal strength', current.details.RESULT?.wifi_signal == null
-      ? undefined : `${current.details.RESULT.wifi_signal} dBm`]],
-    ['RESULT.uptime', ['Module uptime', readableDuration(current.details.RESULT?.uptime)]],
+    ['RESULT.wifi_signal', ['Wi-Fi signal strength', result?.wifi_signal == null
+      ? undefined : `${result.wifi_signal} dBm`]],
+    ['RESULT.uptime', ['Module uptime', readableDuration(result?.uptime)]],
   ]);
   const fields = detailFields(current.details).map(([path, raw]) => {
     const [label, value] = known.get(path) ?? ['Undocumented field'];

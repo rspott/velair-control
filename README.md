@@ -54,6 +54,8 @@ Tap the **Velair** icon to open the panel. The shortcut doesn't work offline: th
 - Open **Extra information** to see the unit's status, identification, network information, and other reported fields. Undocumented fields retain their device key and value; credentials are omitted.
 - An acknowledged command is checked against a delayed status read. While in standby or while an alarm is reported, settings cannot be changed; switching off remains available. Only status, power, setpoint, heat/cool, and fan endpoints are used. Network setup, raw registers, scheduling, and other service endpoints are not exposed.
 
+The **Extra information** table also shows the reported heating-disabled, cooling-disabled, and hotel mode flags. The [Innova status decoder](https://github.com/danielrivard/innova-controls/blob/96a5cb361f6120fe7062040672b897bd35f7a91a/innova_controls/innova_device.py) suggests meanings for `cm` (scheduling mode) and `kl` (keypad lock). The [Innova 2.0 rotation mapping](https://github.com/danielrivard/innova-controls/blob/96a5cb361f6120fe7062040672b897bd35f7a91a/innova_controls/twopointzero.py#L83-L88) identifies `fr` as flap rotation; its on/off values aren't verified on Velair, so the panel shows only the reported code. These fields are read-only and do not change panel behavior.
+
 Run `node --test` here to verify the adapter against a simulated Wi-Fi module.
 
 ## Screenshots
